@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Veino, Projects</title>
+<meta name="description" content="Projects by Veino, systems, AI video, game, and business builds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #0E1116; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .navlink { color: #8A8F98; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 13px; transition: color .2s ease; }
+  .navlink:hover { color: #EDEAE0; }
+  .proj-card { transition: transform .25s ease, border-color .25s ease; }
+  .proj-card:hover { transform: translateY(-3px); }
+  .vid-card { cursor: pointer; transition: transform .25s ease; }
+  .vid-card:hover { transform: translateY(-3px); }
+  .vid-card:hover .vid-play { opacity: 1; }
+  .link-btn { transition: opacity .2s ease, transform .2s ease; }
+  .link-btn:hover { transform: translateY(-1px); }
+  @media (max-width: 860px) {
+    .topnav-links { display: none !important; }
+    .hero-row { flex-direction: column !important; align-items: flex-start !important; gap: 20px !important; }
+    .video-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .services-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+</helmet>
+<div style="background:#0E1116; color:#EDEAE0; font-family:Inter,sans-serif; min-height:100vh; overflow-x:hidden;">
+
+  <header style="position:sticky; top:0; z-index:50; backdrop-filter:blur(12px); background:rgba(14,17,22,.82); border-bottom:1px solid rgba(237,234,224,.08);">
+    <div style="max-width:1280px; margin:0 auto; padding:18px 7vw; display:flex; align-items:center; justify-content:space-between;">
+      <a href="#top" style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; color:#EDEAE0; text-decoration:none; letter-spacing:-.01em;">veino<span style="color:#4C8577;">/</span>projects</a>
+      <nav style="display:flex; gap:28px; align-items:center;" class="topnav-links">
+        <a href="#systems" class="navlink">systems</a>
+        <a href="#billing" class="navlink">billing</a>
+        <a href="#video" class="navlink">ai_video</a>
+        <a href="#game" class="navlink">game</a>
+        <a href="#business" class="navlink">business</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" style="padding:96px 7vw 72px; max-width:1280px; margin:0 auto;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px;" class="hero-row">
+      <div style="display:flex; flex-direction:column; gap:22px; max-width:640px;">
+        <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(38px,5vw,58px); line-height:1.08; letter-spacing:-.02em;">Projects.</h1>
+        <p style="font-size:16px; line-height:1.7; color:#8A8F98; max-width:560px;">A working directory of what I build: billing systems, AI video, games, and small digital products.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="4">
+          <a href="{{ cat.href }}" style="{{ cat.style }}">{{ cat.label }}</a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- KLIPNET WEBSITE -->
+  <section id="systems" style="padding:56px 7vw; max-width:1280px; margin:0 auto; scroll-margin-top:76px;" class="reveal">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:36px;">
+      <span style="width:8px; height:8px; border-radius:50%; background:#4C8577;"></span>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px;">Systems</h2>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8F98;">01 / KLiP.net, ISP marketing site</span>
+    </div>
+    <div class="proj-card" style="background:#12151B; border:1px solid rgba(76,133,119,.3); border-top:2px solid #4C8577; border-radius:12px; display:grid; grid-template-columns:1.1fr 1fr; gap:0; align-items:stretch;">
+      <div style="padding:40px; display:flex; flex-direction:column; gap:16px; justify-content:center;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#4C8577; letter-spacing:.06em;">MARKETING SITE · LIVE</span>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px;">KLiP.net</h3>
+        <p style="font-size:15px; line-height:1.7; color:#8A8F98;">Public site for a family-run fiber ISP in Batang, coverage checker, speed test widget, and plan info.</p>
+        <a href="https://klipnet.com" target="_blank" class="link-btn" style="align-self:flex-start; background:#4C8577; color:#0E1116; font-weight:600; font-family:'JetBrains Mono',monospace; font-size:13px; padding:12px 22px; border-radius:8px; text-decoration:none;">→ klipnet.com</a>
+      </div>
+      <div style="min-height:280px; border-radius:0 12px 12px 0; overflow:hidden;">
+        <img src="uploads/pasted-1784254847489-0.png" alt="KLiP.net website" style="width:100%; height:100%; object-fit:cover; display:block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- BILLING SYSTEM -->
+  <section id="billing" style="padding:0 7vw 56px; max-width:1280px; margin:0 auto; scroll-margin-top:76px;" class="reveal">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:36px;">
+      <span style="width:8px; height:8px; border-radius:50%; background:#4C8577;"></span>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px;">Billing system</h2>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8F98;">internal tool · live in production</span>
+    </div>
+    <div class="proj-card" style="background:#12151B; border:1px solid rgba(76,133,119,.3); border-top:2px solid #4C8577; border-radius:12px; padding:40px; display:flex; flex-direction:column; gap:16px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#4C8577; letter-spacing:.06em;">SUPABASE · GOOGLE OAUTH</span>
+      <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px;">KLiPnet Billing System</h3>
+      <p style="font-size:15px; line-height:1.7; color:#8A8F98; max-width:640px;">Billing system built for a family-run ISP: auth, invoicing, and customer management. Actively used by 500+ subscribers.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px;">
+      <sc-for list="{{ billingShots }}" as="shot" hint-placeholder-count="3">
+        <div style="border-radius:10px; overflow:hidden; border:1px solid rgba(76,133,119,.25);">
+          <img src="{{ shot.src }}" alt="{{ shot.label }}" style="width:100%; display:block;">
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- AI VIDEO -->
+  <section id="video" style="padding:56px 7vw; max-width:1280px; margin:0 auto; scroll-margin-top:76px;" class="reveal">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:36px;">
+      <span style="width:8px; height:8px; border-radius:50%; background:#C4633F;"></span>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px;">AI video</h2>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8F98;">02 / faceless UGC for wellness &amp; lifestyle brands</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;" class="video-grid">
+      <sc-for list="{{ videos }}" as="v" hint-placeholder-count="5">
+        <div class="vid-card" onClick="{{ v.open }}">
+          <div style="position:relative; aspect-ratio:9/16; background:#12151B; border:1px solid rgba(196,99,63,.28); border-radius:12px; overflow:hidden;">
+            <video src="{{ v.src }}" preload="metadata" muted="muted" playsInline="true" style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,17,22,0) 55%, rgba(14,17,22,.6) 100%);"></div>
+            <div class="vid-play" style="opacity:.85; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:48px; height:48px; border-radius:50%; background:rgba(14,17,22,.55); backdrop-filter:blur(4px); border:1px solid rgba(196,99,63,.6); display:flex; align-items:center; justify-content:center; color:#C4633F; transition:opacity .25s ease;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+            </div>
+          </div>
+          <span style="display:block; margin-top:10px; font-size:13px; color:#EDEAE0;">{{ v.brand }}</span>
+          <span style="display:block; font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8F98;">{{ v.niche }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:9px; margin-top:32px;">
+      <sc-for list="{{ platforms }}" as="p" hint-placeholder-count="4">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8F98; border:1px solid rgba(138,143,152,.3); padding:6px 13px; border-radius:999px;">{{ p }}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" style="padding:56px 7vw; max-width:1280px; margin:0 auto; scroll-margin-top:76px;" class="reveal">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:36px;">
+      <span style="width:8px; height:8px; border-radius:50%; background:#8B7FD1;"></span>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px;">Game</h2>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8F98;">03 / personal project</span>
+    </div>
+    <div class="proj-card" style="background:#12151B; border:1px solid rgba(139,127,209,.3); border-top:2px solid #8B7FD1; border-radius:12px; display:grid; grid-template-columns:1fr 1.1fr; gap:0; align-items:stretch;">
+      <div style="min-height:280px; border-radius:12px 0 0 12px; overflow:hidden;">
+        <img src="uploads/pasted-1784254925772-0.png" alt="Pixel Life RPG gameplay" style="width:100%; height:100%; object-fit:cover; display:block;">
+      </div>
+      <div style="padding:40px; display:flex; flex-direction:column; gap:16px; justify-content:center;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8B7FD1; letter-spacing:.06em;">PIXEL ART · SINGLE-FILE HTML</span>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px;">Pixel Life RPG</h3>
+        <p style="font-size:15px; line-height:1.7; color:#8A8F98;">Gamifies everyday life as a pixel-art RPG: habits and routines become quests and stats. Built as a single-file HTML app.</p>
+        <span style="align-self:flex-start; margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8F98; border:1px solid rgba(138,143,152,.35); padding:9px 16px; border-radius:8px;">Project pribadi, belum di-deploy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section id="business" style="padding:56px 7vw 100px; max-width:1280px; margin:0 auto; scroll-margin-top:76px;" class="reveal">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:36px;">
+      <span style="width:8px; height:8px; border-radius:50%; background:#D4A843;"></span>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px;">Business</h2>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8F98;">04 / PlainfileStudio, Etsy digital printables</span>
+    </div>
+    <div class="proj-card" style="background:#12151B; border:1px solid rgba(212,168,67,.3); border-top:2px solid #D4A843; border-radius:12px; overflow:hidden; margin-bottom:20px;">
+      <img src="uploads/pasted-1784255521791-0.png" alt="PlainfileStudio Etsy shop" style="width:100%; display:block;">
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px;" class="services-grid">
+      <sc-for list="{{ products }}" as="p" hint-placeholder-count="2">
+        <div class="proj-card" style="background:#12151B; border:1px solid rgba(212,168,67,.28); border-top:2px solid #D4A843; border-radius:12px; padding:32px; display:flex; flex-direction:column; gap:14px;">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#D4A843; letter-spacing:.06em;">{{ p.tag }}</span>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:21px;">{{ p.title }}</h3>
+          <p style="font-size:14px; line-height:1.65; color:#8A8F98;">{{ p.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer style="padding:36px 7vw; max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid rgba(237,234,224,.08);">
+    <span style="font-family:'Space Grotesk',sans-serif; font-size:14px; color:#8A8F98;">veino / batang, indonesia</span>
+    <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8F98;">projects · 2026</span>
+  </footer>
+
+  <sc-if value="{{ activeSrc }}" hint-placeholder-val="">
+    <div onClick="{{ closeVideo }}" style="position:fixed; inset:0; z-index:100; background:rgba(6,7,9,.92); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; padding:5vh 6vw;">
+      <div onClick="{{ stop }}" style="position:relative; display:flex; flex-direction:column; align-items:center; gap:16px; max-height:90vh;">
+        <video src="{{ activeSrc }}" controls="controls" autoplay="autoplay" playsInline="true" style="max-height:78vh; max-width:90vw; border-radius:12px; box-shadow:0 24px 80px rgba(0,0,0,.6); background:#000;"></video>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#8A8F98;">{{ activeLabel }}</span>
+      </div>
+      <button onClick="{{ closeVideo }}" aria-label="Close" style="position:fixed; top:24px; right:28px; width:42px; height:42px; border-radius:50%; border:1px solid rgba(237,234,224,.25); background:rgba(14,17,22,.6); color:#EDEAE0; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { activeSrc: null, activeLabel: '' };
+  componentDidMount() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    this._esc = (e) => { if (e.key === 'Escape') this.setState({ activeSrc: null }); };
+    window.addEventListener('keydown', this._esc);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._esc); }
+  renderVals() {
+    const open = (src, label) => () => this.setState({ activeSrc: src, activeLabel: label });
+    const vids = [
+      { src: 'uploads/solara-naturals-ugc-video.mp4', brand: 'Solara Naturals', niche: 'wellness' },
+      { src: 'uploads/unboxinggg.mp4', brand: 'Unboxing spot', niche: 'lifestyle' },
+      { src: 'uploads/book.mp4', brand: 'Digital book promo', niche: 'digital product' },
+      { src: 'uploads/0628.mp4', brand: 'Lifestyle reel', niche: 'lifestyle' },
+      { src: 'uploads/hf_20260627_170914_bed7e2ee-d470-41f9-b16b-eda6f543610f.mp4', brand: 'Brand spotlight', niche: 'wellness' },
+    ];
+    const catColor = { systems: '#4C8577', video: '#C4633F', game: '#8B7FD1', business: '#D4A843' };
+    const pill = (c) => ({ background: `rgba(${hexToRgb(catColor[c])},.12)`, border: `1px solid rgba(${hexToRgb(catColor[c])},.4)`, color: catColor[c], borderRadius: 999, padding: '7px 14px', textDecoration: 'none', fontFamily: "'JetBrains Mono',monospace", fontSize: 12 });
+    function hexToRgb(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return `${(n>>16)&255},${(n>>8)&255},${n&255}`;
+    }
+    return {
+      categories: [
+        { label: 'systems', href: '#systems', style: pill('systems') },
+        { label: 'ai_video', href: '#video', style: pill('video') },
+        { label: 'game', href: '#game', style: pill('game') },
+        { label: 'business', href: '#business', style: pill('business') },
+      ],
+      videos: vids.map(v => ({ ...v, open: open(v.src, v.brand) })),
+      billingShots: [
+        { src: 'uploads/Screenshot 2026-07-17 at 09.23.05.png', label: 'Daftar tagihan' },
+        { src: 'uploads/Screenshot 2026-07-17 at 09.23.51.png', label: 'Detail pembayaran' },
+        { src: 'uploads/Screenshot 2026-07-17 at 09.24.17.png', label: 'Tambah pelanggan' },
+      ],
+      platforms: ['TikTok', 'Reels', 'Pinterest', 'Etsy listing video'],
+      products: [
+        { tag: 'BESTSELLER', title: 'Complete Therapy Questions Vault', desc: 'Printable digital vault of therapy prompts and reflection questions, top seller on the shop.' },
+        { tag: 'ROAS 12.78', title: 'Teen Therapy Questions', desc: 'Printable question set built for teens, highest-performing ad campaign in the catalog.' },
+      ],
+      activeSrc: this.state.activeSrc,
+      activeLabel: this.state.activeLabel,
+      closeVideo: () => this.setState({ activeSrc: null }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>
