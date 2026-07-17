@@ -206,6 +206,11 @@ class Component extends DCLogic {
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     this._esc = (e) => { if (e.key === 'Escape') this.setState({ activeSrc: null }); };
     window.addEventListener('keydown', this._esc);
+    document.querySelectorAll('video[preload="metadata"]').forEach(v => {
+      const seek = () => { try { v.currentTime = 0.1; } catch {} };
+      if (v.readyState >= 1) seek();
+      else v.addEventListener('loadedmetadata', seek, { once: true });
+    });
   }
   componentWillUnmount() { window.removeEventListener('keydown', this._esc); }
   renderVals() {
